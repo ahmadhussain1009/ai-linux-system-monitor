@@ -1,7 +1,7 @@
 from google import genai
 
 # Paste your Gemini API key here
-API_KEY = "YOUR_API_KEY_HERE"
+API_KEY = "My name id ?"
 
 # Create Gemini client
 client = genai.Client(api_key=API_KEY)
