@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==========================================================
+         AI Linux System Monitor
+         Author : Ahmad Hussain
+         Version: 2.0
+         Description:
+         Professional Linux Monitoring Dashboard built using
+         Flask + HTML5 + CSS3 + Vanilla JavaScript
+    =========================================================== -->
+
+    <!-- ========================= -->
+    <!-- Basic Meta -->
+    <!-- ========================= -->
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        http-equiv="X-UA-Compatible"
+        content="IE=edge">
+
+    <!-- ========================= -->
+    <!-- SEO -->
+    <!-- ========================= -->
+
+    <title>
+        AI Linux System Monitor | Real-Time Linux Performance Dashboard
+    </title>
+
+    <meta
+        name="description"
+        content="Professional Linux System Monitoring Dashboard developed using Flask. Monitor CPU, RAM, Disk Usage and other system resources in real time.">
+
+    <meta
+        name="keywords"
+        content="Linux, Flask, System Monitor, DevOps, Dashboard, CPU Monitoring, RAM Monitoring, Disk Usage, Python, Portfolio Project">
+
+    <meta
+        name="author"
+        content="Ahmad Hussain">
+
+    <meta
+        name="robots"
+        content="index, follow">
+
+    <meta
+        name="application-name"
+        content="AI Linux System Monitor">
+
+    <meta
+        name="theme-color"
+        content="#0b0f14">
+
+    <!-- ========================= -->
+    <!-- Open Graph -->
+    <!-- ========================= -->
+
+    <meta property="og:type" content="website">
+
+    <meta
+        property="og:title"
+        content="AI Linux System Monitor">
+
+    <meta
+        property="og:description"
+        content="Professional Linux Monitoring Dashboard built using Flask.">
+
+    <meta
+        property="og:site_name"
+        content="AI Linux System Monitor">
+
+    <!-- ========================= -->
+    <!-- Twitter -->
+    <!-- ========================= -->
+
+    <meta
+        name="twitter:card"
+        content="summary_large_image">
+
+    <meta
+        name="twitter:title"
+        content="AI Linux System Monitor">
+
+    <meta
+        name="twitter:description"
+        content="Real-Time Linux Monitoring Dashboard">
+
+    <!-- ========================= -->
+    <!-- Performance -->
+    <!-- ========================= -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <!-- ========================= -->
+    <!-- Google Fonts -->
+    <!-- ========================= -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- ========================= -->
+    <!-- Stylesheet -->
+    <!-- ========================= -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- ==========================================================
+                            HEADER
+    =========================================================== -->
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <!-- Left -->
+
+            <div class="header-left">
+
+                <div class="logo-wrapper">
+
+                    <div class="logo-icon">
+                        ⚡
+                    </div>
+
+                    <div class="logo-text">
+
+                        <span class="terminal-text">
+                            root@linux-monitor
+                        </span>
+
+                        <h1>
+                            AI Linux System Monitor
+                        </h1>
+
+                        <p>
+                            Real-Time System Performance Dashboard
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right -->
+
+            <div class="header-right">
+
+                <div
+                    class="status-pill"
+                    id="connection-status">
+
+                    <span class="dot"></span>
+
+                    <span id="status-text">
+                        LIVE
+                    </span>
+<button id="themeToggle" class="theme-toggle">
+    🌙
+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ==========================================================
+                            MAIN
+    =========================================================== -->
+
+    <main class="dashboard">
+
+        <!-- ========================= -->
+        <!-- Dashboard Title -->
+        <!-- ========================= -->
+
+        <section class="dashboard-intro">
+
+            <h2>
+                System Resource Overview
+            </h2>
+
+            <p>
+                Monitor CPU, Memory and Disk utilization in real time.
+            </p>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- Metrics -->
+        <!-- ========================= -->
+
+        <section
+            class="cards-grid"
+            aria-label="System Metrics">
+
+        <!-- ==========================================================
+                            CPU CARD
+        =========================================================== -->
+
+        <article class="card" aria-labelledby="cpu-title">
+
+            <div class="card-header">
+
+                <div>
+
+                    <p class="card-label">
+                        SYSTEM PROCESSOR
+                    </p>
+
+                    <h3 id="cpu-title">
+                        CPU Usage
+                    </h3>
+
+                </div>
+
+                <span
+                    class="badge low"
+                    id="cpu-status">
+                    NORMAL
+                </span>
+
+            </div>
+
+            <div
+                class="big-number"
+                id="cpu">
+                --%
+            </div>
+
+            <div class="bar-track">
+
+                <div
+                    class="bar-fill low"
+                    id="cpu-bar">
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- ==========================================================
+                            RAM CARD
+        =========================================================== -->
+
+        <article class="card" aria-labelledby="ram-title">
+
+            <div class="card-header">
+
+                <div>
+
+                    <p class="card-label">
+                        SYSTEM MEMORY
+                    </p>
+
+                    <h3 id="ram-title">
+                        RAM Usage
+                    </h3>
+
+                </div>
+
+                <span
+                    class="badge low"
+                    id="ram-status">
+                    NORMAL
+                </span>
+
+            </div>
+
+            <div
+                class="big-number"
+                id="ram">
+                --%
+            </div>
+
+            <div class="bar-track">
+
+                <div
+                    class="bar-fill low"
+                    id="ram-bar">
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- ==========================================================
+                            DISK CARD
+        =========================================================== -->
+
+        <article class="card" aria-labelledby="disk-title">
+
+            <div class="card-header">
+
+                <div>
+
+                    <p class="card-label">
+                        STORAGE DEVICE
+                    </p>
+
+                    <h3 id="disk-title">
+                        Disk Usage
+                    </h3>
+
+                </div>
+
+                <span
+                    class="badge low"
+                    id="disk-status">
+                    NORMAL
+                </span>
+
+            </div>
+
+            <div
+                class="big-number"
+                id="disk">
+                --%
+            </div>
+
+            <div class="bar-track">
+
+                <div
+                    class="bar-fill low"
+                    id="disk-bar">
+                </div>
+
+            </div>
+
+        </article>
+    <article class="card" aria-labelledby="temp-title">
+
+    <div class="card-header">
+
+        <div>
+
+            <p class="card-label">
+                SYSTEM TEMPERATURE
+            </p>
+
+            <h3 id="temp-title">
+                Temperature
+            </h3>
+
+        </div>
+
+        <span
+            class="badge low"
+            id="temp-status">
+            COOL
+        </span>
+
+    </div>
+
+    <div
+        class="big-number"
+        id="temperature">
+        --°C
+    </div>
+
+    <div class="bar-track">
+
+        <div
+            class="bar-fill low"
+            id="temp-bar">
+        </div>
+
+    </div>
+
+</article>    
+<article class="card" aria-labelledby="network-title">
+
+    <div class="card-header">
+
+        <div>
+
+            <p class="card-label">
+                NETWORK ACTIVITY
+            </p>
+
+            <h3 id="network-title">
+                Network
+            </h3>
+
+        </div>
+
+    </div>
+
+    <div class="info-value">
+        Upload: <span id="upload">--</span>
+    </div>
+
+    <div class="info-value">
+        Download: <span id="download">--</span>
+    </div>
+
+</article>
+
+
+<article class="card" aria-labelledby="process-title">
+
+    <div class="card-header">
+
+        <div>
+
+            <p class="card-label">
+                ACTIVE PROCESSES
+            </p>
+
+            <h3 id="process-title">
+                Processes
+            </h3>
+
+        </div>
+
+    </div>
+
+    <div
+        class="big-number"
+        id="process-count">
+        --
+    </div>
+
+    <p>
+        Running Processes
+    </p>
+
+</article>
+
+        </section>
+
+        <!-- ==========================================================
+                        SYSTEM INFORMATION
+        =========================================================== -->
+
+        <section
+            class="info-section"
+            aria-labelledby="system-info-title">
+
+            <div class="section-header">
+
+                <h2 id="system-info-title">
+                    System Information
+                </h2>
+
+                <p>
+                    Live operating system information retrieved from the Flask backend.
+                </p>
+
+            </div>
+
+            <div class="info-grid">
+
+                <article class="info-card">
+
+                    <span class="info-label">
+                        Hostname
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="hostname">
+                        Loading...
+                    </span>
+
+                </article>
+
+                <article class="info-card">
+
+                    <span class="info-label">
+                        Operating System
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="os">
+                        Loading...
+                    </span>
+
+                </article>
+
+                <article class="info-card">
+
+                    <span class="info-label">
+                        System Uptime
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="uptime">
+                        Loading...
+                    </span>
+
+                </article>
+
+                <article class="info-card">
+
+                    <span class="info-label">
+                        Last Updated
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="last_update">
+                        Waiting...
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================================
+                    FUTURE EXPANSION (COMING SOON)
+        =========================================================== -->
+
+        <section
+            class="future-section"
+            aria-labelledby="future-title">
+
+            <div class="section-header">
+
+                <h2 id="future-title">
+                    Upcoming Features
+                </h2>
+
+                <p>
+                    This section is reserved for future enhancements as the project grows.
+                </p>
+
+            </div>
+
+            <div class="cards-grid">
+
+                <article class="card future-card">
+
+                    <h3>AI Health Analysis</h3>
+
+                    <p>
+                        Intelligent system analysis and performance
+                        recommendations powered by AI.
+                    </p>
+
+                </article>
+
+                <article class="card future-card">
+
+                    <h3>CPU Temperature</h3>
+
+                    <p>
+                         Real-time processor temperature, frequency,
+                         thermal status and hardware sensors.
+                    </p>
+
+                </article>
+
+                <article class="card future-card">
+
+                    <h3>Historical Graphs</h3>
+
+                    <p>
+                     
+                     Visualize CPU, RAM, Disk and Network
+                     performance trends using interactive charts.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+        </section>
+
+        <section class="ai-assistant">
+
+            <div class="section-header">
+
+                <h2>
+                    AI Assistant
+                </h2>
+
+                <p>
+                    Ask questions about your Linux system and receive intelligent recommendations.
+                </p>
+
+            </div>
+
+            <div id="chat-box">
+
+                <div class="info-card">
+                    Hello! I can help analyze your system.
+                </div>
+
+            </div>
+
+            <div class="info-grid">
+
+                <input
+                    type="text"
+                    id="user-question"
+                    placeholder="Ask something about your system...">
+
+                <button id="ask-ai">
+                    Ask AI 
+                </button>
+
+            </div>
+<div id="typing" class="info-card" style="display:none;">
+    AI is thinking...
+</div>
+
+        </section>
+
+    </main>
+
+    </main>
+
+    <!-- ==========================================================
+                            FOOTER
+    =========================================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-left">
+
+                <h3>
+                    AI Linux System Monitor
+                </h3>
+
+                <p>
+                    Professional Real-Time Linux Monitoring Dashboard
+                    built with Flask, Python, HTML5, CSS3 and Vanilla JavaScript.
+                </p>
+
+            </div>
+
+            <div class="footer-right">
+
+                <p>
+                    Version 2.0
+                </p>
+
+                <p>
+                    Developed by Ahmad Hussain
+                </p>
+
+                <p>
+                    © 2026 All Rights Reserved
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- ==========================================================
+                        JAVASCRIPT
+    =========================================================== -->
+
+    <script
+        defer
+        src="{{ url_for('static', filename='js/dashboard.js') }}">
+    </script>
+
+</body>
+
+</html>
+```
+

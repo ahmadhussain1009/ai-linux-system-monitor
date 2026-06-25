@@ -1,0 +1,1051 @@
+/* ==========================================================
+   Professional Typography
+   Phase 4.8.1
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+/* ============================================================
+   AI LINUX SYSTEM MONITOR — PROFESSIONAL DASHBOARD
+   Version: 2.0
+   Chunk 1: Design System Foundation
+============================================================ */
+
+/* ============================================================
+   ROOT DESIGN TOKENS (INDUSTRY STANDARD)
+============================================================ */
+
+:root {
+
+  /* -------------------------
+     COLOR PALETTE (DEVOPS STYLE)
+  -------------------------- */
+  --bg: #0b0f14;
+  --bg-sooft: #0f1620;
+  --surface: rgba(20, 26, 34, 0.85);
+  --surface-solid: #141a22;
+  --border: rgba(255, 255, 255, 0.06);
+
+  --text: #e6edf3;
+  --text-dim: #8b949e;
+  --text-muted: #6b7280;
+
+  --green: #2ecc71;
+  --yellow: #f1c40f;
+  --red: #e74c3c;
+  --blue: #3498db;
+  --purple: #9b59b6;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md: 0 8px 20px rgba(0,0,0,0.35);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.45);
+
+  --glow-green: 0 0 12px rgba(46, 204, 113, 0.25);
+  --glow-red: 0 0 12px rgba(231, 76, 60, 0.25);
+  --glow-blue: 0 0 12px rgba(52, 152, 219, 0.25);
+
+
+
+/* ========= Typography ========= */
+
+--font-family: 'Inter', sans-serif;
+
+/* Font Sizes */
+
+--fs-xs: 12px;
+--fs-sm: 14px;
+--fs-md: 16px;
+--fs-lg: 18px;
+--fs-xl: 24px;
+--fs-2xl: 32px;
+
+/* Font Weights */
+
+--fw-regular: 400;
+--fw-medium: 500;
+--fw-semibold: 600;
+--fw-bold: 700;
+--fw-extrabold: 800;
+
+/* Line Heights */
+
+--line-normal: 1.5;
+--line-tight: 1.2;
+
+  /* -------------------------
+     SPACING SYSTEM (8px GRID)
+  -------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* -------------------------
+     TYPOGRAPHY
+  -------------------------- */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+
+  /* -------------------------
+     BORDER RADIUS
+  -------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* -------------------------
+     ANIMATION SYSTEM
+  -------------------------- */
+  --transition-fast: 0.15s ease;
+  --transition: 0.25s ease;
+  --transition-slow: 0.4s ease;
+}
+
+/* ============================================================
+   GLOBAL RESET (CLEAN & MODERN)
+============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   BASE BODY STYLING (DARK DEVOPS THEME)
+============================================================ */
+
+body {
+  font-family: var(--font-main);
+  background: radial-gradient(circle at top, #111826, var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   SELECTION COLOR (PROFESSIONAL TOUCH)
+============================================================ */
+
+::selection {
+  background: rgba(46, 204, 113, 0.25);
+  color: #ffffff;
+}
+	
+/* ============================================================
+   SCROLLBAR (MODERN DARK UI STYLE)
+============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================================
+   BASIC UTILITY HELPERS
+============================================================ */
+
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+
+.hidden { display: none; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+
+/* ============================================================
+   BASE LINK STYLE (CLEAN DASHBOARD STYLE)
+============================================================ */
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+a:hover {
+  color: #5dade2;
+}
+/* ============================================================
+   AI LINUX SYSTEM MONITOR
+   CHUNK 2: HEADER + TOP LAYOUT (PROFESSIONAL SaaS STYLE)
+============================================================ */
+
+/* ============================================================
+   HEADER CONTAINER
+============================================================ */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: rgba(15, 22, 32, 0.85);
+  backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid var(--border);
+
+  padding: var(--space-4) var(--space-5);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ============================================================
+   HEADER LEFT (BRANDING AREA)
+============================================================ */
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Terminal-style prompt text */
+.prompt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--green);
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+/* Main title */
+header h1 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+
+/* ============================================================
+   HEADER RIGHT (STATUS INDICATOR)
+============================================================ */
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  background: rgba(46, 204, 113, 0.08);
+  border: 1px solid rgba(46, 204, 113, 0.25);
+
+  color: var(--green);
+  font-size: var(--text-xs);
+  font-weight: 600;
+
+  box-shadow: var(--shadow-sm);
+}
+
+/* Pulsing status dot (like real monitoring tools) */
+.status-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+
+  animation: pulse 1.6s infinite ease-in-out;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+.ai-assistant {
+
+    margin-top: 2rem;
+
+}
+
+#chat-box {
+
+    min-height: 120px;
+
+    padding: 1rem;
+
+    border-radius: 16px;
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    margin-bottom: 1rem;
+
+}
+
+#user-question {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    background: rgba(255,255,255,0.05);
+
+    color: white;
+
+    font-size: 1rem;
+
+}
+
+#ask-ai {
+
+    margin-top: 10px;
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+}
+
+
+/* ============================================================
+   DASHBOARD INTRO SECTION
+============================================================ */
+
+.dashboard-intro {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-5);
+  text-align: left;
+}
+
+.dashboard-intro h2 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+.dashboard-intro p {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  max-width: 600px;
+}
+
+/* ============================================================
+   MAIN LAYOUT CONTAINER
+============================================================ */
+
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+
+
+.theme-toggle {
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background: var(--card-bg);
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+
+    transition: all var(--transition);
+
+}   
+.theme-toggle:hover {
+
+    transform: translateY(-2px);
+
+    border-color: var(--accent);
+
+}   
+/* ============================================================
+   AI LINUX SYSTEM MONITOR
+   CHUNK 3: METRIC CARDS (CORE DASHBOARD UI)
+============================================================ */
+
+/* ============================================================
+   CARDS GRID LAYOUT
+============================================================ */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* FORCE 3 columns */
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Responsive fallback (tablet) */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   CARD BASE STYLE (PROFESSIONAL GLASS PANEL)
+============================================================ */
+	
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  padding: var(--space-5);
+
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  transform: translateY(-4px);
+
+  transition: transform var(--transition), border var(--transition), box-shadow var(--transition);
+}
+
+/* Hover effect like SaaS dashboards */
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================================================
+   CARD HEADER
+============================================================ */
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: var(--space-4);
+}
+
+/* Label (small uppercase style) */
+.card-label {
+  font-size: var(--text-xs);
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Optional heading inside card */
+.card-header h3 {
+  font-size: var(--text-md);
+  font-weight: 600;
+  margin-top: 4px;
+  color: var(--text);
+}
+
+/* ============================================================
+   BIG NUMBER DISPLAY (CPU / RAM / DISK)
+============================================================ */
+
+.big-number {
+  font-family: var(--font-mono);
+  font-size: 42px;
+  font-weight: 700;
+
+  color: var(--text);
+
+  margin: var(--space-3) 0;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   STATUS BADGES (LOW / MODERATE / HIGH)
+============================================================ */
+
+.badge {
+  font-size: var(--text-xs);
+  font-weight: 600;
+
+  padding: 4px 10px;
+  border-radius: 999px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* LOW (GREEN) */
+.badge.low {
+  color: var(--green);
+  background: rgba(46, 204, 113, 0.08);
+  border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+/* WARNING (YELLOW) */
+.badge.moderate {
+  color: var(--yellow);
+  background: rgba(241, 196, 15, 0.08);
+  border: 1px solid rgba(241, 196, 15, 0.2);
+}
+
+/* HIGH (RED) */
+.badge.high {
+  color: var(--red);
+  background: rgba(231, 76, 60, 0.08);
+  border: 1px solid rgba(231, 76, 60, 0.2);
+}
+
+/* ============================================================
+   PROGRESS BAR TRACK
+============================================================ */
+
+.bar-track {
+  width: 100%;
+  height: 8px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border-radius: 999px;
+  overflow: hidden;
+
+  margin-top: var(--space-3);
+transition: width 0.6s ease;
+}
+
+/* FILL BAR */
+.bar-fill {
+  height: 100%;
+  width: 0%;
+
+  transition: width 0.4s ease;
+
+  border-radius: 999px;
+}
+
+/* COLOR STATES */
+.bar-fill.low {
+  background: var(--green);
+}
+
+.bar-fill.moderate {
+  background: var(--yellow);
+}
+
+.bar-fill.high {
+  background: var(--red);
+}
+
+/* ============================================================
+   MICRO INTERACTION (SUBTLE GLOW ON ACTIVE CARDS)
+============================================================ */
+
+.card:active {
+  transform: scale(0.99);
+}
+/* ============================================================
+   AI LINUX SYSTEM MONITOR
+   CHUNK 4: SYSTEM INFORMATION SECTION
+============================================================ */
+
+/* ============================================================
+   INFO SECTION WRAPPER
+============================================================ */
+
+.info-section {
+  margin-top: var(--space-7);
+}
+
+/* Section header (title + subtitle) */
+.section-header {
+  margin-bottom: var(--space-5);
+}
+
+.section-header h2 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+.section-header p {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  max-width: 700px;
+}
+
+/* ============================================================
+   INFO GRID LAYOUT
+============================================================ */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+/* Responsive (mobile) */
+@media (max-width: 768px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   INFO CARD (CLEAN SYSTEM STYLE)
+============================================================ */
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-sm);
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  transition: var(--transition);
+}
+
+/* Hover effect (subtle lift) */
+.info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================================
+   INFO LABEL (SMALL TEXT)
+============================================================ */
+
+.info-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   INFO VALUE (MAIN DATA)
+============================================================ */
+
+.info-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--text);
+
+  word-break: break-word;
+}
+
+/* ============================================================
+   LOADING STATE STYLE
+============================================================ */
+
+.info-value.loading {
+  color: var(--text-muted);
+  opacity: 0.7;
+  animation: pulseText 1.5s infinite ease-in-out;
+}
+
+/* subtle loading animation */
+@keyframes pulseText {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.4; }
+}
+
+/* ============================================================
+   EMPTY / FALLBACK STATE
+============================================================ */
+
+.info-value.empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+/* ============================================================
+   AI LINUX SYSTEM MONITOR
+   CHUNK 5: FOOTER + UI POLISH LAYER
+============================================================ */
+
+/* ============================================================
+   FOOTER WRAPPER
+============================================================ */
+
+footer {
+  margin-top: var(--space-7);
+  padding: var(--space-5);
+
+  border-top: 1px solid var(--border);
+
+  background: rgba(15, 22, 32, 0.6);
+  backdrop-filter: blur(10px);
+
+  text-align: center;
+
+  color: var(--text-dim);
+
+  font-size: var(--text-xs);
+}
+
+/* Footer container (for better structure) */
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Left side text */
+.footer-left h3 {
+  font-size: var(--text-sm);
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.footer-left p {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  max-width: 500px;
+}
+
+/* Right side meta info */
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* ============================================================
+   HOVER GLOBAL POLISH (SUBTLE UX IMPROVEMENT)
+============================================================ */
+
+/* Smooth hover feel globally */
+.card,
+.info-card,
+.status-pill {
+  transition: transform var(--transition), box-shadow var(--transition), border var(--transition);
+}
+
+/* Slightly improve button-like interactions */
+.card:hover,
+.info-card:hover {
+  cursor: default;
+}
+
+/* ============================================================
+   FOCUS STATES (ACCESSIBILITY — IMPORTANT FOR INDUSTRY LEVEL)
+============================================================ */
+
+:focus {
+  outline: 2px solid rgba(52, 152, 219, 0.4);
+  outline-offset: 2px;
+}
+
+/* Remove ugly default focus on mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================================
+   MICRO GLASS EFFECT ENHANCEMENT
+============================================================ */
+
+.card,
+.info-card {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ============================================================
+   SELECTION IMPROVEMENT (GLOBAL UX POLISH)
+============================================================ */
+
+::selection {
+  background: rgba(46, 204, 113, 0.2);
+  color: white;
+}
+
+/* ============================================================
+   SMALL UI DETAILS (PRO LEVEL POLISH)
+============================================================ */
+
+/* Smooth number rendering */
+.big-number {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Prevent layout shift feeling */
+.card,
+.info-card {
+  will-change: transform;
+}
+
+/* Better line rendering for text */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* ============================================================
+   AI LINUX SYSTEM MONITOR
+   CHUNK 6: RESPONSIVE DESIGN + FINAL POLISH (PRODUCTION READY)
+============================================================ */
+
+/* ============================================================
+   LARGE DESKTOP OPTIMIZATION
+============================================================ */
+
+@media (min-width: 1400px) {
+  .dashboard {
+    max-width: 1300px;
+  }
+
+  .big-number {
+    font-size: 48px;
+  }
+
+  .card {
+    padding: var(--space-6);
+  }
+}
+
+/* ============================================================
+   TABLET OPTIMIZATION
+============================================================ */
+
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .status-pill {
+    align-self: flex-end;
+  }
+}
+
+/* ============================================================
+   MOBILE OPTIMIZATION
+============================================================ */
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: var(--space-4);
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .big-number {
+    font-size: 36px;
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+
+  header h1 {
+    font-size: var(--text-md);
+  }
+
+  .prompt {
+    font-size: 10px;
+  }
+}
+
+/* ============================================================
+   SMALL MOBILE OPTIMIZATION
+============================================================ */
+
+@media (max-width: 480px) {
+  .status-pill {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+
+  .big-number {
+    font-size: 32px;
+  }
+
+  .info-value {
+    font-size: var(--text-sm);
+  }
+}
+
+/* ============================================================
+   LANDSCAPE MOBILE FIX
+============================================================ */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  header {
+    position: relative;
+  }
+
+  .dashboard-intro {
+    margin-top: var(--space-4);
+  }
+}
+
+/* ============================================================
+   FINAL UI STABILITY POLISH
+============================================================ */
+
+/* Prevent flickering transitions on load */
+.card,
+.info-card,
+.status-pill {
+  transform: translateZ(0);
+}
+
+/* Better rendering performance */
+* {
+  backface-visibility: hidden;
+}
+
+/* Prevent horizontal scroll issues */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   PRINT MODE (OPTIONAL PROFESSIONAL FEATURE)
+============================================================ */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .status-pill,
+  footer {
+    display: none;
+  }
+
+  .card,
+  .info-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
+
+/* ============================================================
+   FINAL TOUCH: SMOOTH SCROLLING
+============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+/* ============================================================
+   LIGHT THEME
+============================================================ */
+
+/* ============================================================
+   LIGHT THEME
+============================================================ */
+body.light-theme {
+    --bg: #f0f4f8;
+    --bg-sooft: #ffffff;
+    --surface: rgba(255, 255, 255, 0.9);
+    --surface-solid: #ffffff;
+    --border: rgba(0, 0, 0, 0.08);
+
+    --text: #1a202c;
+    --text-dim: #4a5568;
+    --text-muted: #718096;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.16);
+
+    --glow-green: 0 0 12px rgba(46, 204, 113, 0.2);
+    --glow-red: 0 0 12px rgba(231, 76, 60, 0.2);
+    --glow-blue: 0 0 12px rgba(52, 152, 219, 0.2);
+}
+
+body.light-theme {
+    background: radial-gradient(circle at top, #e8edf5, var(--bg));
+}
+
+body.light-theme header {
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid var(--border);
+}
+
+body.light-theme footer {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+body.light-theme .bar-track {
+    background: rgba(0, 0, 0, 0.08);
+}
